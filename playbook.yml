@@ -1,0 +1,16 @@
+- name: Install and configure Nginx on web servers
+  hosts: webservers
+  become: yes
+  remote_user: ec2-user
+
+  tasks:
+    - name: Install Nginx
+      yum:
+        name: nginx
+        state: present
+
+    - name: Start Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes
